@@ -17,7 +17,7 @@ Repo tự học C++ theo hướng lập trình hệ thống: bộ nhớ, CPU, de
 ## Tiến độ
 
 - [ ] 0. Môi trường
-- [ ] 1. Bộ nhớ: [ ] ex00 [ ] ex01 [ ] ex02 [ ] ex03 [ ] ex04 [ ] ex05 [ ] ex06
+- [ ] 1. Bộ nhớ: [x ] ex00 [ ] ex01 [ ] ex02 [ ] ex03 [ ] ex04 [ ] ex05 [ ] ex06
 - [ ] 2. CPU và cấu trúc dữ liệu
 - [ ] 3. Design pattern, dự án Logger
 - [ ] 4. Thread, dự án Thread pool

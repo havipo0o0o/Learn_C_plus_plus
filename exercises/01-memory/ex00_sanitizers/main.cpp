@@ -15,47 +15,53 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#include<memory>
 
 static void case1() {
     int* a = new int[4]{1, 2, 3, 4};
     int sum = 0;
-    for (int i = 0; i <= 4; ++i) sum += a[i];
+    for (int i = 0; i < 4; ++i) sum += a[i];
     std::cout << "sum = " << sum << '\n';
     delete[] a;
 }
 
 static void case2() {
     std::vector<int> v{1, 2, 3};
-    const int& first = v[0];
+    v.reserve(104);
+    const int& first = v[0]; // Nếu có & thì biến first sẽ trỏ thằng đến địa chỉ chứa v[0] mà không sao chép giá trị nhé, nghĩa là v[0] mà mất thì first sẽ là dangling pointer
     for (int i = 0; i < 100; ++i) v.push_back(i);
     std::cout << "first = " << first << '\n';
 }
 
 static void case3() {
     auto make_name = [] { return std::string("mot chuoi du dai de nam tren heap"); };
-    std::string_view name = make_name();
+    std::string name = make_name();
     std::cout << "name = " << name << '\n';
 }
 
 static void case4() {
-    int* p = new int(42);
+    auto p = std::make_unique<int>(42);
     std::cout << "p = " << *p << '\n';
-    p = new int(43);
+    // delete p;
+    p = std::make_unique<int>(43);
     std::cout << "p = " << *p << '\n';
-    delete p;
+    // delete p;
 }
 
 static void case5(int x) {
-    int next = x + 1;
-    std::cout << "next > x ? " << (next > x) << '\n';
+    long long next = (long long) x + 1;
+    std::cout << "next > x ? " << (next > (long long) x) << '\n';
 }
 
 struct Base {
-    ~Base() { std::cout << "~Base\n"; }
+    virtual ~Base() { std::cout << "~Base\n"; }
 };
 struct Derived : Base {
     std::vector<int> data = std::vector<int>(1000);
     ~Derived() { std::cout << "~Derived\n"; }
+};
+struct Child : Derived {
+    ~Child() {std::cout<<"~Child\n";}
 };
 
 static void case6() {
